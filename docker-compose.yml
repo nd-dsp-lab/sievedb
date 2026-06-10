@@ -1,0 +1,211 @@
+services:
+  ipfs-node-0:
+    image: ipfs/kubo:v0.29.0
+    container_name: sievedb-ipfs-0
+    environment:
+      - IPFS_PROFILE=server
+      - LIBP2P_FORCE_PNET=1
+      - ANNOUNCE_ADDRESS=/ip4/172.28.0.10/tcp/4001
+    volumes:
+      - ipfs0-data:/data/ipfs
+      - ipfs0-staging:/export
+      - ./ipfs/swarm.key:/swarm.key:ro
+      - ./ipfs/init-ipfs.sh:/container-init.d/001-init.sh:ro
+    ports:
+      - "16001:5001"
+      - "14001:4001"
+      - "18080:8080"
+    networks:
+      sievedb-net:
+        ipv4_address: 172.28.0.10
+    healthcheck:
+      test: ["CMD", "ipfs", "id"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  ipfs-node-1:
+    image: ipfs/kubo:v0.29.0
+    container_name: sievedb-ipfs-1
+    environment:
+      - IPFS_PROFILE=server
+      - LIBP2P_FORCE_PNET=1
+      - BOOTSTRAP_NODE_HOST=172.28.0.10
+      - ANNOUNCE_ADDRESS=/ip4/172.28.0.11/tcp/4001
+    volumes:
+      - ipfs1-data:/data/ipfs
+      - ipfs1-staging:/export
+      - ./ipfs/swarm.key:/swarm.key:ro
+      - ./ipfs/init-ipfs.sh:/container-init.d/001-init.sh:ro
+    ports:
+      - "16002:5001"
+      - "14002:4001"
+    networks:
+      sievedb-net:
+        ipv4_address: 172.28.0.11
+    depends_on:
+      ipfs-node-0:
+        condition: service_healthy
+
+  ipfs-node-2:
+    image: ipfs/kubo:v0.29.0
+    container_name: sievedb-ipfs-2
+    environment:
+      - IPFS_PROFILE=server
+      - LIBP2P_FORCE_PNET=1
+      - BOOTSTRAP_NODE_HOST=172.28.0.10
+      - ANNOUNCE_ADDRESS=/ip4/172.28.0.12/tcp/4001
+    volumes:
+      - ipfs2-data:/data/ipfs
+      - ipfs2-staging:/export
+      - ./ipfs/swarm.key:/swarm.key:ro
+      - ./ipfs/init-ipfs.sh:/container-init.d/001-init.sh:ro
+    ports:
+      - "16003:5001"
+      - "14003:4001"
+    networks:
+      sievedb-net:
+        ipv4_address: 172.28.0.12
+    depends_on:
+      ipfs-node-0:
+        condition: service_healthy
+
+  ipfs-node-3:
+    image: ipfs/kubo:v0.29.0
+    container_name: sievedb-ipfs-3
+    environment:
+      - IPFS_PROFILE=server
+      - LIBP2P_FORCE_PNET=1
+      - BOOTSTRAP_NODE_HOST=172.28.0.10
+      - ANNOUNCE_ADDRESS=/ip4/172.28.0.13/tcp/4001
+    volumes:
+      - ipfs3-data:/data/ipfs
+      - ipfs3-staging:/export
+      - ./ipfs/swarm.key:/swarm.key:ro
+      - ./ipfs/init-ipfs.sh:/container-init.d/001-init.sh:ro
+    ports:
+      - "16004:5001"
+      - "14004:4001"
+    networks:
+      sievedb-net:
+        ipv4_address: 172.28.0.13
+    depends_on:
+      ipfs-node-0:
+        condition: service_healthy
+
+  ipfs-node-4:
+    image: ipfs/kubo:v0.29.0
+    container_name: sievedb-ipfs-4
+    environment:
+      - IPFS_PROFILE=server
+      - LIBP2P_FORCE_PNET=1
+      - BOOTSTRAP_NODE_HOST=172.28.0.10
+      - ANNOUNCE_ADDRESS=/ip4/172.28.0.14/tcp/4001
+    volumes:
+      - ipfs4-data:/data/ipfs
+      - ipfs4-staging:/export
+      - ./ipfs/swarm.key:/swarm.key:ro
+      - ./ipfs/init-ipfs.sh:/container-init.d/001-init.sh:ro
+    ports:
+      - "16005:5001"
+      - "14005:4001"
+    networks:
+      sievedb-net:
+        ipv4_address: 172.28.0.14
+    depends_on:
+      ipfs-node-0:
+        condition: service_healthy
+
+  ipfs-node-5:
+    image: ipfs/kubo:v0.29.0
+    container_name: sievedb-ipfs-5
+    environment:
+      - IPFS_PROFILE=server
+      - LIBP2P_FORCE_PNET=1
+      - BOOTSTRAP_NODE_HOST=172.28.0.10
+      - ANNOUNCE_ADDRESS=/ip4/172.28.0.15/tcp/4001
+    volumes:
+      - ipfs5-data:/data/ipfs
+      - ipfs5-staging:/export
+      - ./ipfs/swarm.key:/swarm.key:ro
+      - ./ipfs/init-ipfs.sh:/container-init.d/001-init.sh:ro
+    ports:
+      - "16006:5001"
+      - "14006:4001"
+    networks:
+      sievedb-net:
+        ipv4_address: 172.28.0.15
+    depends_on:
+      ipfs-node-0:
+        condition: service_healthy
+
+  ipfs-node-6:
+    image: ipfs/kubo:v0.29.0
+    container_name: sievedb-ipfs-6
+    environment:
+      - IPFS_PROFILE=server
+      - LIBP2P_FORCE_PNET=1
+      - BOOTSTRAP_NODE_HOST=172.28.0.10
+      - ANNOUNCE_ADDRESS=/ip4/172.28.0.16/tcp/4001
+    volumes:
+      - ipfs6-data:/data/ipfs
+      - ipfs6-staging:/export
+      - ./ipfs/swarm.key:/swarm.key:ro
+      - ./ipfs/init-ipfs.sh:/container-init.d/001-init.sh:ro
+    ports:
+      - "16007:5001"
+      - "14007:4001"
+    networks:
+      sievedb-net:
+        ipv4_address: 172.28.0.16
+    depends_on:
+      ipfs-node-0:
+        condition: service_healthy
+
+  ipfs-node-7:
+    image: ipfs/kubo:v0.29.0
+    container_name: sievedb-ipfs-7
+    environment:
+      - IPFS_PROFILE=server
+      - LIBP2P_FORCE_PNET=1
+      - BOOTSTRAP_NODE_HOST=172.28.0.10
+      - ANNOUNCE_ADDRESS=/ip4/172.28.0.17/tcp/4001
+    volumes:
+      - ipfs7-data:/data/ipfs
+      - ipfs7-staging:/export
+      - ./ipfs/swarm.key:/swarm.key:ro
+      - ./ipfs/init-ipfs.sh:/container-init.d/001-init.sh:ro
+    ports:
+      - "16008:5001"
+      - "14008:4001"
+    networks:
+      sievedb-net:
+        ipv4_address: 172.28.0.17
+    depends_on:
+      ipfs-node-0:
+        condition: service_healthy
+
+networks:
+  sievedb-net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.28.0.0/16
+
+volumes:
+  ipfs0-data:
+  ipfs0-staging:
+  ipfs1-data:
+  ipfs1-staging:
+  ipfs2-data:
+  ipfs2-staging:
+  ipfs3-data:
+  ipfs3-staging:
+  ipfs4-data:
+  ipfs4-staging:
+  ipfs5-data:
+  ipfs5-staging:
+  ipfs6-data:
+  ipfs6-staging:
+  ipfs7-data:
+  ipfs7-staging:

@@ -1,0 +1,189 @@
+global:
+  random_seed: 42
+  overlap_ratio: 0.90
+  num_queries: 50
+
+warmup:
+  num_warmup_queries: 50
+  warmup_overlap_ratio: 0.6
+  warmup_seed_offset: 10000
+
+wan_simulation:
+  enabled: true
+  base_latency_ms: 100.0
+  bandwidth_mbps: 100.0
+
+engine:
+  target_shard_size_kb: 16384
+  dag_branching_factor: 4
+  parquet_compression: snappy
+  ipfs_fetch_workers: 4
+  ipfs_upload_workers: 4
+  dag_traversal_workers: 4
+
+cache:
+  max_mb: 51200
+  eviction_policy: lru
+
+experiment_pushdown:
+  enabled: 0
+  scale_factor: 1
+  target_shard_size_kb: 16384
+  dag_branching_factor: 4
+  table_name: lineitem
+  attr: l_quantity
+  partition_attrs: ["l_quantity", "l_discount"]
+  selectivities: [0.01, 0.05, 0.10, 0.25, 0.50, 1.0]
+  modes: ["no_opt", "predicate_aware_sharding"]
+  repetitions: 3
+  discard_first: true
+
+experiment_pushdown_ssb:
+  enabled: 0
+  scale_factor: 1
+  target_shard_size_kb: 16384
+  dag_branching_factor: 4
+  table_name: lineorder
+  attr: lo_quantity
+  partition_attrs: ["lo_quantity", "lo_discount"]
+  selectivities: [0.01, 0.05, 0.10, 0.25, 0.50, 1.0]
+  modes: ["no_opt", "predicate_aware_sharding"]
+  repetitions: 3
+  discard_first: true
+
+experiment_cache:
+  enabled: 0
+  scale_factor: 1
+  num_queries: 50
+  num_warmup_queries: 50
+  target_shard_size_kb: 16384
+  dag_branching_factor: 4
+
+  cache_fractions: [0.01, 0.05, 0.10, 0.20, 0.30]
+  cache_types: ["semantic", "kv"]
+  partial_hit_min_coverage: 0.3
+
+  cross_aggregate_ratio: 0.6
+
+  kv_layer_fraction: 0.1
+
+experiment_hybrid:
+  enabled: 1
+  scale_factor: 10
+  num_queries: 50
+  num_warmup_queries: 50
+  repetitions: 3
+  target_shard_size_kb: 16384
+  dag_branching_factor: 4
+  sweep_type: "bandwidth"
+  bandwidths_mbps: [50, 100, 500, 1000, 5000, 10000]
+  fixed_cache_fraction: 0.20
+  cache_fractions: [0.20]
+  modes: ["no_opt", "cache_only", "predicate_aware_sharding", "hybrid"]
+  eviction_policy: "lru"
+  workload:
+    drill_down_ratio: 0.60
+    cross_aggregate_ratio: 0.20
+    exploratory_ratio: 0.20
+    zipf_alpha: 1.0
+    exploratory_selectivity: [0.05, 0.20]
+    drill_shift: [0.0, 0.05]
+
+experiment_skew:
+  enabled: 0
+  scale_factor: 10
+  num_queries: 50
+  num_warmup_queries: 50
+  target_shard_size_kb: 16384
+  dag_branching_factor: 4
+  zipf_alphas: [1.0, 1.5, 2.0, 2.5, 3.0]
+  fixed_bandwidth_mbps: 100.0
+  fixed_cache_fraction: 0.20
+  modes: ["no_opt", "cache_only", "predicate_aware_sharding", "hybrid"]
+  eviction_policy: "lru"
+  num_reps: 1
+  quantize_bins: 10
+  workload:
+    drill_down_ratio: 0.60
+    cross_aggregate_ratio: 0.20
+    exploratory_ratio: 0.20
+    exploratory_selectivity: [0.05, 0.20]
+    drill_shift: [0.0, 0.05]
+
+experiment_multitable:
+  enabled: 0
+  scale_factor: 10
+  selectivities: [0.01, 0.05, 0.10, 0.25, 0.50, 1.0]
+  n_per_bucket: 5
+  modes: ["no_opt", "predicate_aware_sharding"]
+  repetitions: 1
+  discard_first: true
+
+experiment_multitable_ssb:
+  enabled: 0
+  scale_factor: 10
+  selectivities: [0.01, 0.05, 0.10, 0.25, 0.50, 1.0]
+  n_per_bucket: 5
+  modes: ["no_opt", "predicate_aware_sharding"]
+  repetitions: 1
+  discard_first: true
+
+experiment_micro:
+  enabled: 0
+  scale_factor: 1
+  target_shard_size_kb: 16384
+  dag_branching_factor: 4
+  n_cache_entries: [10, 50, 100, 200, 500]
+
+experiment_shard_size:
+  enabled: 0
+  scale_factor: 10
+  table_name: lineitem
+  attr: l_quantity
+  partition_attrs: ["l_quantity", "l_discount"]
+  shard_sizes_kb: [1024, 4096, 16384, 32768, 65536]
+  selectivities: [0.01, 0.10, 1.0]
+  modes: ["predicate_aware_sharding"]
+  repetitions: 3
+  discard_first: true
+  dataset_overrides:
+    ssb:
+      table_name: lineorder
+      attr: lo_quantity
+
+experiment_cache_sweep:
+  enabled: 0
+  scale_factor: 10
+  num_queries: 50
+  num_warmup_queries: 50
+  target_shard_size_kb: 16384
+  dag_branching_factor: 4
+  cache_fractions: [0.02, 0.05, 0.10, 0.20, 0.50]
+  fixed_bandwidth_mbps: 100
+  modes: ["no_opt", "cache_only", "predicate_aware_sharding", "hybrid"]
+  eviction_policy: "lru"
+  workload:
+    drill_down_ratio: 0.60
+    cross_aggregate_ratio: 0.20
+    exploratory_ratio: 0.20
+    zipf_alpha: 1.0
+    exploratory_selectivity: [0.05, 0.20]
+    drill_shift: [0.0, 0.05]
+
+experiment_comparison:
+  enabled: 0
+  scale_factor: 10
+  num_queries: 50
+  num_warmup_queries: 50
+  target_shard_size_kb: 16384
+  dag_branching_factor: 4
+  fixed_bandwidth_mbps: 100.0
+  run_web3db: 1
+  run_enclavedb: 1
+  workload:
+    drill_down_ratio: 0.60
+    cross_aggregate_ratio: 0.20
+    exploratory_ratio: 0.20
+    zipf_alpha: 1.0
+    exploratory_selectivity: [0.05, 0.20]
+    drill_shift: [0.0, 0.05]
